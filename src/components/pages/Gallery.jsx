@@ -2,14 +2,7 @@ import React, { useState } from "react";
 
 export const Gallery = () => {
   const images = [
-    "/gallery21.jpeg",
-    "/gallery22.jpeg",
-    "/gallery23.jpeg",
-    "/gallery24.jpeg",
-    "/gallery25.jpeg",
-    "/gallery26.jpg",
-    "/gallery27.jpg",
-    "/gallery28.jpg",
+   
     "/gallery1.jpeg",
     "/gallery2.jpeg",
     "/gallery3.jpeg",
@@ -25,18 +18,7 @@ export const Gallery = () => {
     "/gallery13.jpeg",
     "/gallery14.jpeg",
     "/gallery15.jpeg",
-    "/gallery16.jpeg",
-    "/gallery17.jpeg",
-    "/gallery18.jpeg",
-    "/gallery19.jpeg",
-    "/gallery20.jpeg",
-    "/gallery29.jpeg",
-    "/gallery30.jpeg",
-    "/gallery31.jpeg",
-    "/gallery32.jpeg",
-    "/gallery33.jpeg",
-    "/gallery36.jpeg",
-    "/gallery35.jpeg",
+    
 
   ];
 

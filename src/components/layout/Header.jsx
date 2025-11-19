@@ -12,7 +12,6 @@ export const Header = () => {
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Services", path: "/services" },
-    { name: "Products", path: "/products" },
     { name: "Process", path: "/process" },
     { name: "Contact", path: "/contact" },
   ];
@@ -20,20 +19,16 @@ export const Header = () => {
   return (
     <header className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
-        {/* Logo and Brand Name */}
+        {/* Logo / Brand */}
         <NavLink
           to="/"
-          className="flex items-center space-x-2"
+          className="flex items-center space-x-2 font-bold text-xl text-blue-800"
           onClick={closeMenu}
         >
-          <img
-            src="/logo.png" // Replace with your actual logo path
-            alt="Logo"
-            className="h-15 w-auto"
-          />
+          Samartha Home Appliances
         </NavLink>
 
-        {/* Desktop Nav */}
+        {/* Desktop Menu */}
         <div className="hidden lg:flex items-center space-x-6">
           {navItems.map((item) => (
             <NavLink
@@ -42,18 +37,20 @@ export const Header = () => {
               className={({ isActive }) =>
                 isActive
                   ? "text-blue-800 border-b-2 border-blue-800 pb-1"
-                  : "text-gray-700 hover:text-blue-600"
+                  : "text-gray-700 hover:text-blue-600 transition"
               }
               onClick={closeMenu}
             >
               {item.name}
             </NavLink>
           ))}
+
+          {/* WhatsApp Button */}
           <a
-            href="https://wa.me/919529782595"
+            href="https://wa.me/919158868841"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm font-semibold flex items-center space-x-2"
+            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm font-semibold flex items-center space-x-2 transition"
           >
             <FaWhatsapp className="text-lg" />
             <span>WhatsApp</span>
@@ -65,6 +62,7 @@ export const Header = () => {
           <button
             onClick={toggleMenu}
             className="text-blue-800 hover:text-blue-600 focus:outline-none"
+            aria-label={isOpen ? "Close Menu" : "Open Menu"}
           >
             <svg
               className="h-6 w-6"
@@ -76,7 +74,11 @@ export const Header = () => {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}
-                d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
+                d={
+                  isOpen
+                    ? "M6 18L18 6M6 6l12 12"
+                    : "M4 6h16M4 12h16M4 18h16"
+                }
               />
             </svg>
           </button>
@@ -85,23 +87,23 @@ export const Header = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden bg-white border-t shadow-md">
+        <div className="lg:hidden bg-white border-t shadow-md animate-slide-down">
           <nav className="flex flex-col space-y-4 p-4">
             {navItems.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
-                className="text-gray-700 hover:text-blue-600 text-lg font-medium"
+                className="text-gray-700 hover:text-blue-600 text-lg font-medium transition"
                 onClick={closeMenu}
               >
                 {item.name}
               </NavLink>
             ))}
             <a
-              href="https://wa.me/919529782595"
+              href="https://wa.me/919158868841"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm font-semibold flex items-center space-x-2"
+              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm font-semibold flex items-center space-x-2 transition"
             >
               <FaWhatsapp className="text-lg" />
               <span>WhatsApp</span>

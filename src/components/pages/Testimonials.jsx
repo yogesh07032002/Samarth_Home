@@ -1,42 +1,54 @@
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
+
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+
 import React from "react";
+
+// Swiper styles
+
+
+
 
 export const Testimonials = () => {
   const testimonials = [
     {
-      name: "Rajesh Patil",
-      role: "Farmer - Dhule",
+      name: "Ramesh Shinde",
+      role: "Homeowner - Amravati",
       quote:
-        "Aaishwar Agro's solar pumps have transformed my irrigation. Lower costs and reliable water supply all year.",
+        "Samartha Solar Inverter keeps our home lit even during long power cuts. Extremely satisfied with the backup and quality!",
     },
     {
-      name: "Jayesh Mundhe",
-      role: "Farmer - Nashik",
+      name: "Sneha Patil",
+      role: "Shop Owner - Nagpur",
       quote:
-        "Their team provided excellent support and the solar dryer improved my produce quality significantly.",
+        "The installation was smooth, and the inverter powers all essential devices efficiently. Truly reliable and affordable.",
     },
     {
-      name: "Govt Project Officer",
-      role: "Agriculture Department",
+      name: "Suresh Jadhav",
+      role: "Office Manager - Amravati",
       quote:
-        "Professional surveys and reports. They've been a reliable partner for our rural development schemes.",
+        "We installed Samartha Home Lighting System in our office, and it’s a lifesaver during frequent blackouts. Highly recommend!",
     },
     {
-      name: "Mahesh Pawar",
-      role: "Farmer - Jalgaon",
+      name: "Priya Deshmukh",
+      role: "Resident - Nagpur",
       quote:
-        "Very satisfied with the drip irrigation system and their after-sales service. Highly recommend!",
+        "The solar panel charges during the day and gives free electricity at night. Fantastic product and support from the team!",
     },
     {
-      name: "Kiran Deshmukh",
-      role: "Farmer - Ahmednagar",
+      name: "Vijay Pawar",
+      role: "Hospital Administrator - Amravati",
       quote:
-        "The solar fencing and water conservation solutions have been game changers for my farm.",
+        "Reliable backup for essential devices like AC fans, lights, and TV. The 25-year guarantee on solar panels is reassuring.",
     },
     {
-      name: "Vijaya Kale",
-      role: "Farmer - Sangli",
+      name: "Anita Kale",
+      role: "Homeowner - Nagpur",
       quote:
-        "Highly professional team. Their solar dryer helped me reduce wastage and improve profits.",
+        "Excellent product, very easy to use. The team guided us well on the usage and installation. Great customer service!",
     },
   ];
 
@@ -47,24 +59,38 @@ export const Testimonials = () => {
           Testimonials
         </h2>
         <p className="text-gray-700 max-w-2xl mx-auto mb-10">
-          Hear from our farmers and partners about how Aaishwar Agro is making a difference in agriculture and renewable energy.
+          Hear from our customers about how Samartha Home Lighting System keeps
+          their homes and offices bright and powered even during outages.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <Swiper
+          modules={[Autoplay, Pagination, Navigation]}
+          spaceBetween={30}
+          slidesPerView={1}
+          loop={true}
+          autoplay={{ delay: 5000, disableOnInteraction: false }}
+          pagination={{ clickable: true }}
+          navigation
+          breakpoints={{
+            640: { slidesPerView: 1 },
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+          }}
+        >
           {testimonials.map((item, index) => (
-            <div
-              key={index}
-              className="bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition duration-300 p-6 text-left flex flex-col"
-            >
-              <p className="text-gray-800 italic mb-4">“{item.quote}”</p>
-              <div className="mt-auto">
-                <h3 className="text-lg font-semibold text-green-700">
-                  {item.name}
-                </h3>
-                <p className="text-sm text-gray-500">{item.role}</p>
+            <SwiperSlide key={index}>
+              <div className="bg-white border border-gray-100 rounded-xl shadow-sm hover:shadow-md transition duration-300 p-6 text-left flex flex-col h-full">
+                <p className="text-gray-800 italic mb-4">“{item.quote}”</p>
+                <div className="mt-auto">
+                  <h3 className="text-lg font-semibold text-green-700">
+                    {item.name}
+                  </h3>
+                  <p className="text-sm text-gray-500">{item.role}</p>
+                </div>
               </div>
-            </div>
+            </SwiperSlide>
           ))}
-        </div>
+        </Swiper>
       </div>
     </section>
   );

@@ -1,50 +1,53 @@
-import { FaHandshake, FaLeaf, FaSeedling, FaSolarPanel } from "react-icons/fa";
+import { FaBolt, FaCheckCircle, FaHome, FaLightbulb } from "react-icons/fa";
 
 import React from "react";
 
 export const WhyToChooseUsSection = () => {
   const features = [
     {
-      icon: <FaSeedling className="text-green-600 w-8 h-8" />,
-      title: "12+ Years Experience",
-      description: "Decades of expertise in rural development and sustainable practices.",
+      icon: <FaBolt className="text-yellow-500 w-10 h-10" />,
+      title: "Reliable Solar Backup",
+      description:
+        "Keep your home and business illuminated during power cuts with our solar inverters and batteries.",
     },
     {
-      icon: <FaSolarPanel className="text-yellow-500 w-8 h-8" />,
-      title: "Domastic, industrial, agriculture innovative green technology",
-      description: "Solar pumps, solar dryers, and innovative green technologies.",
+      icon: <FaLightbulb className="text-green-600 w-10 h-10" />,
+      title: "Multiple Backup Options",
+      description:
+        "Supports LED bulbs, fans, TVs, and more, with options tailored to your household needs.",
     },
     {
-      icon: <FaHandshake className="text-blue-700 w-8 h-8" />,
-      title: "Trusted Partnerships",
-      description: "Authorized dealer of Shakti Pumps and Avana Jal Sanchay.",
+      icon: <FaHome className="text-blue-700 w-10 h-10" />,
+      title: "Wide Application",
+      description:
+        "Ideal for homes, offices, shops, parlors, hospitals, schools, and government buildings.",
     },
     {
-      icon: <FaLeaf className="text-green-800 w-8 h-8" />,
-      title: "Empowering Farmers",
-      description: "Serving 100+ farmers with reliable irrigation and solar solutions.",
+      icon: <FaCheckCircle className="text-green-800 w-10 h-10" />,
+      title: "Certified Quality",
+      description:
+        "ISO 9001:2015 certified products, 25-year guarantee on solar panels, and made in India.",
     },
   ];
 
   return (
-    <section className="bg-gray-50 py-12">
-      <div className="max-w-7xl mx-auto px-4 text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-blue-800 mb-8">
-          Why Choose Us
+    <section className="bg-gradient-to-b from-green-50 to-white py-16">
+      <div className="max-w-7xl mx-auto px-6 text-center">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-green-800 mb-12">
+          Why Choose Samartha Home Lighting System
         </h2>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((item, index) => (
             <div
               key={index}
-              className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition"
+              className="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
             >
-              <div className="flex items-center justify-center mb-4">
-                {item.icon}
-              </div>
-              <h3 className="text-xl font-semibold text-blue-800 mb-2">
+              <div className="mb-4">{item.icon}</div>
+              <h3 className="text-xl sm:text-2xl font-semibold text-green-700 mb-3">
                 {item.title}
               </h3>
-              <p className="text-gray-700">{item.description}</p>
+              <p className="text-gray-700 text-sm sm:text-base">{item.description}</p>
             </div>
           ))}
         </div>
